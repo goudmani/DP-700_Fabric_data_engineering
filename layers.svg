@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 280" fill="none">
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#75eed7" opacity=".22"/>
+    </pattern>
+    <linearGradient id="glass" x2=".95" y2=".3">
+      <stop stop-color="#c4ffe1"/><stop offset=".45" stop-color="#52efbe"/><stop offset="1" stop-color="#00b9a9"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#00b095"/><stop offset=".49" stop-color="#89fcd0"/><stop offset=".51" stop-color="#0db89e"/><stop offset="1" stop-color="#038583"/>
+    </linearGradient>
+    <linearGradient id="deep" x2=".85" y2=".4">
+      <stop stop-color="#18baa3"/><stop offset=".7" stop-color="#02776f"/><stop offset="1" stop-color="#0dc9ac"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#13cdab" stop-opacity=".32"/><stop offset="1" stop-color="#0b999a" stop-opacity="0"/>
+    </radialGradient>
+    <path id="plate" d="M-103-6-13-52Q0-59 13-52L103-6Q115 0 103 6L13 52Q0 59-13 52L-103 6Q-115 0-103-6Z"/>
+    <path id="rim" d="M-109 0V12Q-109 16-103 19L-13 65Q0 72 13 65L103 19Q109 16 109 12V0Z" fill="url(#edge)"/>
+    <g id="layer" stroke="#80ffe1" stroke-width=".9"><use href="#rim"/><use href="#plate" fill="url(#deep)"/></g>
+    <g id="node" fill="#9fffdc"><circle r="3.2"/><circle r="7" fill="none" stroke="#5de8cc" opacity=".5"/></g>
+  </defs>
+  <path fill="url(#dots)" d="M52 0H500V280H52z"/>
+  <ellipse cx="272" cy="156" rx="235" ry="173" fill="url(#light)"/>
+  <g stroke="#36d7bb" stroke-opacity=".48" stroke-linejoin="round">
+    <path d="M0 118H82L260 211 514 81M22 63H98L260 146 430 59V28H500M25 230H85L260 141 462 244H500"/>
+    <path d="M260 264 88 176H28M260 264 427 179H511M71 280 260 185 488 300M135 0 260 64 389 0" stroke-dasharray="4 5"/>
+    <path d="M260 222 439 130H500M90 47 260 134 505 9"/>
+  </g>
+  <use href="#node" x="82" y="118"/><use href="#node" x="439" y="130"/>
+  <use href="#node" x="132" y="206"/><use href="#node" x="430" y="59"/>
+  <use href="#node" x="405" y="215"/>
+  <g transform="translate(260 89)">
+    <use href="#plate" y="112" stroke="#59fcd6" stroke-dasharray="4 4" opacity=".65"/>
+    <use href="#layer" y="86" opacity=".74"/>
+    <use href="#layer" y="43"/>
+    <use href="#rim" stroke="#a1ffe0"/>
+    <use href="#plate" fill="url(#glass)" stroke="#beffe5" stroke-width="1.5"/>
+    <g transform="matrix(1 .51 -1 .51 0 -48)" stroke="#f0fffc" opacity=".65" stroke-width="1.2">
+      <path d="M21-4V98M47-4V98M73-4V98M-4 21H98M-4 47H98M-4 73H98"/>
+      <path d="M21 47H47V73H21zM47 21H73V47H47z" fill="#fff" fill-opacity=".42"/>
+    </g>
+    <g stroke="#a0ffe2" stroke-dasharray="3 4" opacity=".75">
+      <path d="M-108 12V88M108 12V88M0 69V160"/>
+    </g>
+  </g>
+</svg>
