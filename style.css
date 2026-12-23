@@ -119,6 +119,23 @@ pre { background:#0e3435; color:#cbffec; border-radius:9px; padding:16px; font-s
 dialog { width:min(430px,92vw); color:var(--ink); padding:25px }
 dialog::backdrop { background:#08272773 }
 dialog .actions { justify-content:flex-end; margin-top:20px }
+.report { max-width:800px; margin:auto; overflow-wrap:anywhere }
+.report .row { gap:7px }
+.report .panel { margin-bottom:22px }
+.report .panel progress { margin-bottom:14px }
+.report .panel progress:last-child { margin-bottom:0 }
+.coaching { scroll-margin-top:16px }
+.coaching article { padding:20px 0; margin-block:17px; border-block:1px solid var(--line) }
+.coaching h3 { margin-top:18px }
+.coaching p, .coaching pre { white-space:pre-wrap }
+#review-form { margin-top:18px }
+#review-form label { display:block; margin-bottom:7px; font-weight:600 }
+#review-key { width:100%; min-width:0; margin-bottom:12px }
+#review-key:disabled { opacity:.55 }
+#review-status { margin:9px 0; color:var(--teal) }
+.review-controls .actions { margin-top:12px }
+.review-controls details { margin-bottom:18px }
+.review-controls summary { color:var(--teal) }
 footer { margin-top:44px; font-size:12px }
 @media(max-width:1150px) {
   aside { width:210px; padding-inline:12px }
@@ -178,7 +195,7 @@ footer { margin-top:44px; font-size:12px }
 }
 @media print {
   body,:root { background:white; color:black }
-  aside,footer,button,.search,.textlink,#nohits,#warning { display:none!important }
+  aside,footer,button,.search,.textlink,#nohits,#warning,.review-controls { display:none!important }
   main { margin:0; padding:0 }
   .sheet,.sheet[hidden] { display:block!important; break-inside:avoid; padding:10px 0; border:none; font-size:11pt }
   summary { font-size:14pt }

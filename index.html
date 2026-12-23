@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.groq.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#073d3d">
   <title>Fabric Prep · DP-700</title>
@@ -17,7 +18,7 @@
   <main>
     <div id="warning" role="alert" hidden>Browser storage is unavailable. Progress may be lost on reload.</div>
     <div id="app"><noscript>Enable JavaScript to use the quizzes and study materials.</noscript></div>
-    <footer>Independent practice for DP-700 · October 2026 objectives · Progress stays in this browser</footer>
+    <footer>Independent practice for DP-700 · October 2026 objectives · Local progress · Optional AI review via Groq</footer>
   </main>
   <dialog id="modal" aria-labelledby="modalTitle"></dialog>
   <script src="engine.js"></script>
@@ -29,6 +30,7 @@
   <script src="bank/performance.js"></script>
   <script src="cases.js"></script>
   <script src="notes.js"></script>
+  <script src="review.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

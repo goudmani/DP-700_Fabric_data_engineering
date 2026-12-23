@@ -11,6 +11,7 @@ for (const [, path] of read("index.html").matchAll(/<script src="([^"]+)"/g)) {
 }
 const {questions, sets, groups, cases, notes, plan, begin, correct, score, changeAnswer, expired} =
   vm.runInContext("({questions,sets,groups,cases,notes,plan,begin,correct,score,changeAnswer,expired})",ctx);
+const {reviewEvidence}=vm.runInContext("({reviewEvidence})",ctx);
 const all = Object.values(questions);
 assert.equal(all.length, 258);
 assert.equal(new Set(all.map(q=>q.stem.trim().toLowerCase())).size, all.length);
@@ -54,4 +55,16 @@ for(const [name,set] of Object.entries(sets)) {
   assert.equal(score(r.ids,JSON.parse(JSON.stringify(r.answers))),r.ids.length);
 }
 assert.equal(included.size,all.length);
-console.log(`Verified ${all.length} unique questions (${all.filter(q=>q.key.length>1).length} multi-select), balanced mocks, case studies, scoring, answer locks and expiration.`);
+for(let i=0;i<4;i++) {
+  const run=begin(`mock${i}`,sets[`mock${i}`]);
+  run.answers=Object.fromEntries(run.ids.map(id=>[id,questions[id].key]));
+  run.end=i;
+  const data=reviewEvidence([run]);
+  assert.equal(data.correct,48);
+  assert.equal(data.unanswered,0);
+  assert.equal(data.incomplete,0);
+  assert.ok(data.examples.length>0 && data.examples.length<=6);
+  assert.ok(JSON.stringify(data).length<10000);
+  assert.ok(data.examples.every(e=>e.outcome==="correct"&&e.selected.length===e.expected.length));
+}
+console.log(`Verified ${all.length} unique questions (${all.filter(q=>q.key.length>1).length} multi-select), balanced mocks, case studies, scoring, answer locks, expiration and bounded review evidence.`);

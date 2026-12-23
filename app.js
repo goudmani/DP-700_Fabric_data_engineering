@@ -29,13 +29,14 @@ const paths = {
   target: "M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5m0 5 9-9m-4 0v4h4",
   check: "m5 12 4 4 10-10", flag: "M5 22V4q4-3 8 0t7 0v10q-3 3-7 0t-8 0",
   stack: "m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
-  clock: "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2"
+  clock: "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2",
+  report: "M4 3h11l5 5v13H4zM14 3v6h6M8 17v-3m4 3v-6m4 6v-4"
 };
 function icon(name) {
   return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;
 }
 const titles = { overview:"Overview", practice:"Practice", exams:"Mock exams", sheets:"Cheat sheets", plan:"Study plan",
-  mistakes:"Mistakes", saved:"Saved", history:"History" };
+  mistakes:"Mistakes", saved:"Saved", history:"History", report:"AI review" };
 const official = "https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/";
 const ids = Object.keys(questions);
 sets.diagnostic = { title:"Mixed diagnostic", ids: groups.flatMap(g => sets[g].ids.slice(0,2)) };
@@ -142,8 +143,8 @@ function library(saved) {
     (list.length ? list.map(id=>reviewItem(id,null)).join("") : `<a class="textlink" href="#practice">Go to practice ${icon("arrow")}</a>`);
 }
 function historyPage() {
-  return heading("History") + resume() + (state.history.length?state.history.map((r,i)=>
-    `<a class="panel row" href="#result-${i}"><div><h3>${esc(r.title)}</h3><span class="small">${displayDate(r.end)} · ${r.ids.length} questions</span></div>
+  return heading("History",state.history.length?`<a class="secondary" href="#report">Progress report ${icon("arrow")}</a>`:"") + resume() + (state.history.length?state.history.map((r,i)=>
+    `<a class="panel row" href="#result-${i}"><div><h3>${esc(r.title)}</h3><span class="small">${displayDate(r.end)} · ${r.ids.length} questions${r.sessionReview?" · AI review saved":""}</span></div>
       <strong>${pct(score(r.ids,r.answers),r.ids.length)} ${icon("next")}</strong></a>`).join("") :
     `<p>Finished sessions and their answer explanations will appear here.</p><a class="textlink" href="#practice">Choose a quiz ${icon("arrow")}</a>`);
 }
@@ -209,6 +210,7 @@ function finish() {
   if(modal.open) modal.close();
   r.end=Date.now();
   for(const id of r.ids) state.last[id]=correct(id,r.answers);
+  if(state.history.length) delete state.history[0].progressReview;
   state.history.unshift(r);
   state.active=null;
   save();
@@ -235,29 +237,39 @@ function result(r) {
       const good=score(list,r.answers);
       return list.length?`<div class="row">${d}<b>${good} / ${list.length}</b></div>${meter(good,list.length)}`:"";
     }).join("")}</div>
-    <div class="actions">${missed().length?button("mistakes","Retry all mistakes"):""}<a class="secondary" href="#sheets">Cheat sheets</a></div>
+    <div class="actions"><a class="primary" href="#report-${r.end}">${r.sessionReview?"View AI review":"Get AI review"} ${icon("arrow")}</a>
+    ${missed().length?button("mistakes","Retry all mistakes","secondary"):""}<a class="secondary" href="#sheets">Cheat sheets</a></div>
     ${subhead("Answer review · misses first")}${sorted.map(id=>reviewItem(id,r)).join("")}`;
 }
 function render(top=true) {
   const page=currentPage();
-  const active=page==="quiz"?(state.active?.deadline?"exams":"practice"):page.startsWith("result-")?"history":page;
+  const active=page==="quiz"?(state.active?.deadline?"exams":"practice"):page.startsWith("result-")?"history":page.startsWith("report-")?"report":page;
   document.querySelector("#nav").innerHTML=Object.entries(titles).map(([k,v])=>{
     const badge=k==="mistakes"?missed().length:k==="saved"?state.saved.length:0;
     return `${k==="mistakes"?'<div class="section">REVIEW</div>':""}<a href="#${k}" ${k===active?'aria-current="page"':""}>${icon(k)}${v}${badge?`<small>${badge}</small>`:""}</a>`;
   }).join("");
   const views={ overview,practice,exams,plan:study,sheets,history:historyPage,saved:()=>library(true),mistakes:()=>library(false),quiz };
-  app.innerHTML=page.startsWith("result-")?result(state.history[Number(page.slice(7))]):(Object.hasOwn(views,page)?views[page]:overview)();
+  if(active==="report") app.innerHTML=reportPage();
+  else app.innerHTML=page.startsWith("result-")?result(state.history[Number(page.slice(7))]):(Object.hasOwn(views,page)?views[page]:overview)();
   if(top) window.scrollTo(0,0);
 }
 function toggle(list,id) {
   return list.includes(id)?list.filter(v=>v!==id):[...list,id];
 }
+app.addEventListener("submit",event=>{
+  if(event.target.id!=="review-form") return;
+  event.preventDefault();
+  submitReview(event.target);
+});
 document.addEventListener("click",event=>{
   const el=event.target.closest("button");
   if(!el) return;
   const {act,start,pick,go,save:mark}=el.dataset;
   const r=state.active;
   if(r && expired(r)) return finish();
+  if(act==="cancel-review") return cancelReview();
+  if(el.form?.id==="review-form") return;
+  if(act==="print-report") return window.print();
   if(mark) {
     state.saved=toggle(state.saved,mark);
     save();
@@ -326,7 +338,12 @@ function tick() {
   const clock=document.querySelector("#clock");
   if(clock) clock.textContent=timeLeft(r);
 }
-window.addEventListener("hashchange",()=>render());
+window.addEventListener("hashchange",()=>{cancelReview();render();});
+window.addEventListener("pagehide",()=>{
+  cancelReview();
+  const key=app.querySelector("#review-key");
+  if(key) key.value="";
+});
 document.addEventListener("visibilitychange",tick);
 setInterval(tick,1000);
 render();
