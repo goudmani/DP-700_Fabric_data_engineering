@@ -136,6 +136,11 @@ dialog .actions { justify-content:flex-end; margin-top:20px }
 .review-controls .actions { margin-top:12px }
 .review-controls details { margin-bottom:18px }
 .review-controls summary { color:var(--teal) }
+.scroll { overflow:auto; margin-top:8px }
+.scroll table { width:100%; border-collapse:collapse; font-size:14px }
+.scroll th,.scroll td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line) }
+.scroll th { color:var(--sub); font-weight:600 }
+.sheet label.weak { margin-bottom:12px }
 footer { margin-top:44px; font-size:12px }
 @media(max-width:1150px) {
   aside { width:210px; padding-inline:12px }

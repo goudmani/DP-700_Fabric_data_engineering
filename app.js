@@ -2,10 +2,11 @@
 const app = document.querySelector("#app");
 const modal = document.querySelector("#modal");
 const store = "fabric-prep-v1";
-const state = { date: "", last: {}, saved: [], history: [], active: null, tasks: [], weak: [] };
+const state = { date: "", last: {}, saved: [], history: [], active: null, tasks: [], weak: [], learned: [] };
 try {
   Object.assign(state, JSON.parse(localStorage.getItem(store) || "{}"));
 } catch { document.querySelector("#warning").hidden = false; }
+state.learned ??= [];
 function save() {
   try { localStorage.setItem(store, JSON.stringify(state)); }
   catch { document.querySelector("#warning").hidden = false; }
@@ -30,12 +31,13 @@ const paths = {
   check: "m5 12 4 4 10-10", flag: "M5 22V4q4-3 8 0t7 0v10q-3 3-7 0t-8 0",
   stack: "m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
   clock: "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2",
-  report: "M4 3h11l5 5v13H4zM14 3v6h6M8 17v-3m4 3v-6m4 6v-4"
+  report: "M4 3h11l5 5v13H4zM14 3v6h6M8 17v-3m4 3v-6m4 6v-4",
+  kql: "M4 6h16M4 12h10M4 18h13M16 10l4 4-4 4"
 };
 function icon(name) {
   return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;
 }
-const titles = { overview:"Overview", practice:"Practice", exams:"Mock exams", sheets:"Cheat sheets", plan:"Study plan",
+const titles = { overview:"Overview", practice:"Practice", exams:"Mock exams", sheets:"Cheat sheets", kql:"Learn KQL", plan:"Study plan",
   mistakes:"Mistakes", saved:"Saved", history:"History", report:"AI review" };
 const official = "https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/";
 const ids = Object.keys(questions);
@@ -248,7 +250,7 @@ function render(top=true) {
     const badge=k==="mistakes"?missed().length:k==="saved"?state.saved.length:0;
     return `${k==="mistakes"?'<div class="section">REVIEW</div>':""}<a href="#${k}" ${k===active?'aria-current="page"':""}>${icon(k)}${v}${badge?`<small>${badge}</small>`:""}</a>`;
   }).join("");
-  const views={ overview,practice,exams,plan:study,sheets,history:historyPage,saved:()=>library(true),mistakes:()=>library(false),quiz };
+  const views={ overview,practice,exams,plan:study,sheets,kql:kqlPage,history:historyPage,saved:()=>library(true),mistakes:()=>library(false),quiz };
   if(active==="report") app.innerHTML=reportPage();
   else app.innerHTML=page.startsWith("result-")?result(state.history[Number(page.slice(7))]):(Object.hasOwn(views,page)?views[page]:overview)();
   if(top) window.scrollTo(0,0);
@@ -270,6 +272,13 @@ document.addEventListener("click",event=>{
   if(act==="cancel-review") return cancelReview();
   if(el.form?.id==="review-form") return;
   if(act==="print-report") return window.print();
+  if(act==="print-kql") {
+    const closed=app.querySelectorAll("details:not([open])");
+    app.querySelectorAll("details").forEach(d=>d.open=true);
+    window.print();
+    closed.forEach(d=>d.open=false);
+    return;
+  }
   if(mark) {
     state.saved=toggle(state.saved,mark);
     save();
@@ -316,9 +325,10 @@ document.addEventListener("click",event=>{
   if(act==="check") app.querySelector(".feedback").scrollIntoView({block:"nearest"});
 });
 app.addEventListener("change",e=>{
-  const {weak,task}=e.target.dataset;
+  const {weak,task,learned}=e.target.dataset;
   if(weak) state.weak=toggle(state.weak,weak);
   else if(task!==undefined) state.tasks=toggle(state.tasks,Number(task));
+  else if(learned!==undefined) state.learned=toggle(state.learned,Number(learned));
   else return;
   save();render(false);
 });

@@ -148,7 +148,7 @@ const plan = [
   ["Orchestration · 75 min","Run the orchestration drill. Build or trace a Lookup → ForEach → Copy pipeline. Fail one file after the target write. Explain how a retry avoids duplication.","#practice"],
   ["Batch & SQL · 90 min","Finish the batch drill and retail case. Create two versions of a customer and join payments before, at and after the boundary. Check that each fact matches exactly once.",labs],
   ["Mock 1 · 100 + 30 min","Take a fresh mock in one sitting. For each miss write the requirement you overlooked, the tempting wrong option and the deciding rule.","#exams"],
-  ["Streaming · 75 min","Complete the streaming drill and transit case. Sketch overlapping windows and a late event. Write KQL for latest status and compare filtering before versus after arg_max.","#practice"],
+  ["Streaming · 75 min","Start with Learn KQL if the pipe syntax is new. Then complete the streaming drill and transit case. Sketch overlapping windows and a late event. Write KQL for latest status and compare filtering before versus after arg_max.","#kql"],
   ["Operations · 90 min","Take the monitoring and performance drills. Diagnose a stale report from a timeline, a hot key from task metrics and a slow Delta table from file sizes. Review the insurance case.","#practice"],
   ["Mock 2 · 100 + 30 min","Compare domain scores with Mock 1. Recreate two failures in a lab or trace them by hand. Explain why each proposed fix would or would not help.","#exams"],
   ["Official assessment · 75 min","Sign in to AI Skills Navigator and launch the DP-700 Practice Assessment. Mark weak topics under Practice. Review the official rationales and retry your site mistakes.",assessment],

@@ -5,7 +5,7 @@
 Independent study material for the October 19, 2026 Microsoft Fabric Data Engineer objectives. All 258 questions are original practice scenarios, not live exam items or Microsoft assessment content.
 
 1. Set your exam date and take the 12-question diagnostic. It samples two items from each of six eight-question drills.
-2. Review explanations, the 12 printable reference sheets and the 3 six-question case studies. Use **Practice** to mark topics you missed on the official assessment.
+2. If KQL is new, open **Learn KQL** first. Then review explanations, the 12 printable reference sheets and the 3 six-question case studies. Use **Practice** to mark topics you missed on the official assessment.
 3. Reserve the four non-overlapping mocks for timed sittings. Each has 48 questions, 16 per domain. The timer runs for 100 minutes even if you leave. You can have one unfinished session at a time.
 4. Check **History** for domain scores. **Mistakes** uses your latest submitted result for each question. Multi-select is exact-match; incomplete items count as incorrect. These raw scores do not convert to Microsoft's scaled score.
 5. Open **Get AI review** after a quiz, or **Progress report** from History. The local report scores the work first. An optional Groq review with `openai/gpt-oss-120b` explains a sample of decisions and suggests a 30-minute revision. Preview the data, then enter a Groq API key only for that request. The key is not saved. The generated report is saved in this browser. AI feedback can be wrong; the local answer key remains authoritative. Groq usage limits and charges apply to your account.
