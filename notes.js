@@ -145,7 +145,7 @@ VACUUM sales DRY RUN;`, learn+"data-engineering/lakehouse-table-maintenance"]
 const plan = [
   ["Baseline · 40 min","Take the mixed diagnostic closed-book. Mark every guess, even a correct one. Compare weak topics with the three official domains, each worth 30–35%.","#practice"],
   ["Workspace & security · 60 min","Complete the security drill. In a test workspace or on paper, map one reader’s SQL and Spark access separately. Predict what changes if the reader becomes a Contributor.","#sheets"],
-  ["Orchestration · 75 min","Run the orchestration drill. Build or trace a Lookup → ForEach → Copy pipeline. Fail one file after the target write. Explain how a retry avoids duplication.","#practice"],
+  ["Orchestration · 75 min","Open Pipelines and read Copy, Lookup, ForEach, If Condition, and Fail. Then run the orchestration drill. Build or trace a Lookup → ForEach → Copy pipeline. Fail one file after the target write. Explain how a retry avoids duplication.","#pipe"],
   ["Batch & SQL · 90 min","Finish the batch drill and retail case. Create two versions of a customer and join payments before, at and after the boundary. Check that each fact matches exactly once.",labs],
   ["Mock 1 · 100 + 30 min","Take a fresh mock in one sitting. For each miss write the requirement you overlooked, the tempting wrong option and the deciding rule.","#exams"],
   ["Streaming · 75 min","Start with Learn KQL if the pipe syntax is new. Then complete the streaming drill and transit case. Sketch overlapping windows and a late event. Write KQL for latest status and compare filtering before versus after arg_max.","#kql"],
